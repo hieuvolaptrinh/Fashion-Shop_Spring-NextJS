@@ -16,17 +16,17 @@ public class Address {
 
     @NotBlank(message = "Tên đường không được để trống")
     @Size(min = 2, max = 256, message = "Tên đường phải có độ dài từ 2 đến 256 ký tự")
-    @Column(columnDefinition = "NVARCHAR(256)")
+    @Column(length = 256)
     private String streetName;
 
-    @Column(columnDefinition = "NVARCHAR(256)", nullable = true)
+    @Column(length = 256, nullable = true)
     private String districtName;
 
     @NotBlank(message = "Tên phường xã không được để trống")
     @Size(min = 2, max = 256, message = "Tên phường xã phải có độ dài từ 2 đến 256 ký tự")
     private String wardName;
 
-    @Column(columnDefinition = "NVARCHAR(256)")
+    @Column(length = 256)
     private String provinceName;
 
     @Column(name = "province_code", length = 32)

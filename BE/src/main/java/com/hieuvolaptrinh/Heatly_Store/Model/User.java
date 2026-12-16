@@ -23,7 +23,7 @@ public class User {
 
     private String password;
 
-    @Column(columnDefinition = "NVARCHAR(256)")
+    @Column(length = 256)
     private String fullName;
 
     // OAuth2 Authentication Support

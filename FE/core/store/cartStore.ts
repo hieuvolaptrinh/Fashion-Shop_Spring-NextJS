@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { getShoppingCart, postShoppingCart } from "@/core/apis/shopping-cart";
-import { getAccessToken } from "@/core/lib/authUtils";
+import { clearAuth, getAccessToken, getAuthStatus } from "@/core/lib/authUtils";
 import type { CartItem, Product, Combo } from "@/core/lib/type";
 
 const GUEST_CART_STORAGE_KEY = "fashion_shop_guest_cart";
@@ -80,15 +80,21 @@ export const useCartStore = create<CartStore>((set, get) => ({
    */
   fetchCartQuantity: async () => {
     if (typeof window === "undefined") return;
-    const token = getAccessToken();
+    const { isAuthenticated } = getAuthStatus();
 
-    if (token) {
+    if (isAuthenticated) {
       try {
         const res = await getShoppingCart();
         const items: CartItem[] = res?.data?.items ?? res?.items ?? [];
         set({ quantity: items.length });
-      } catch (error) {
-        console.error("Lỗi khi lấy số lượng giỏ hàng từ máy chủ:", error);
+      } catch (error: any) {
+        if (error?.response?.status === 401) {
+          clearAuth();
+          const guestItems = getLocalGuestCart();
+          set({ guestItems, quantity: guestItems.length });
+          return;
+        }
+        console.warn("Lỗi khi lấy số lượng giỏ hàng từ máy chủ:", error?.message || error);
       }
     } else {
       const guestItems = getLocalGuestCart();

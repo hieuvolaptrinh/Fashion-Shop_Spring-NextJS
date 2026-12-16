@@ -14,13 +14,13 @@ public class HealtyStoreApplication {
                                 .ignoreIfMissing()
                                 .load();
 
-                setEnvProperty(dotenv, "DB_USERNAME", "root");
+                setEnvProperty(dotenv, "DB_USERNAME", "postgres");
                 setEnvProperty(dotenv, "DB_PASSWORD", "");
-                setEnvProperty(dotenv, "DB_URL", "jdbc:mysql://localhost:3306/healthy_store?useSSL=false&allowPublicKeyRetrieval=true&useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh");
-                setEnvProperty(dotenv, "GOOGLE_CLIENT_ID", "");
-                setEnvProperty(dotenv, "GOOGLE_CLIENT_SECRET", "");
-                setEnvProperty(dotenv, "FACEBOOK_CLIENT_ID", "");
-                setEnvProperty(dotenv, "FACEBOOK_CLIENT_SECRET", "");
+                setEnvProperty(dotenv, "DB_URL", "jdbc:postgresql://localhost:5432/postgres?sslmode=require");
+                setEnvProperty(dotenv, "GOOGLE_CLIENT_ID", "google-client-id-placeholder");
+                setEnvProperty(dotenv, "GOOGLE_CLIENT_SECRET", "google-client-secret-placeholder");
+                setEnvProperty(dotenv, "FACEBOOK_CLIENT_ID", "facebook-client-id-placeholder");
+                setEnvProperty(dotenv, "FACEBOOK_CLIENT_SECRET", "facebook-client-secret-placeholder");
                 setEnvProperty(dotenv, "BASE_API", "http://localhost:8081");
                 setEnvProperty(dotenv, "URL_FE", "http://localhost:3000");
                 setEnvProperty(dotenv, "CLOUDINARY_API_KEY", "");
