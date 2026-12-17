@@ -16,6 +16,12 @@ public class UserResponse {
 
     private String fullName;
 
+    private List<String> roles;
+
+    private String oauthProvider;
+
+    private Integer totalOrders;
+
     private List<AddressResponse> listAddress;
 
     public UserResponse() {

@@ -110,10 +110,22 @@ export type Order = OrderResponse;
 export type OrderItem = OrderDetailResponse;
 export type UserResponse = {
   userId: number;
-  isActive: boolean;
+  isActive?: boolean;
+  active?: boolean;
   phoneNumber: string;
   fullName: string;
-  listAddress: AddressResponse[];
+  roles?: string[];
+  oauthProvider?: string | null;
+  totalOrders?: number;
+  listAddress?: AddressResponse[];
+};
+
+export type AdminUserPayload = {
+  fullName: string;
+  phoneNumber: string;
+  password?: string;
+  role: "USER" | "ADMIN";
+  active: boolean;
 };
 
 export type AddressResponse = {

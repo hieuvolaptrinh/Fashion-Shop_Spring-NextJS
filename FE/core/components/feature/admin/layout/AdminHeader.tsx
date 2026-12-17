@@ -65,7 +65,9 @@ export default function AdminHeader() {
   const getBreadcrumbTitle = () => {
     if (pathname === ROUTES.ADMIN.DASHBOARD) return "Tổng quan";
     if (pathname.startsWith(ROUTES.ADMIN.PRODUCTS)) return "Quản lý Sản phẩm";
+    if (pathname.startsWith(ROUTES.ADMIN.CATEGORIES)) return "Quản lý Danh mục";
     if (pathname.startsWith(ROUTES.ADMIN.ORDERS)) return "Quản lý Đơn hàng";
+    if (pathname.startsWith(ROUTES.ADMIN.USERS)) return "Quản lý Người dùng";
     return "Quản trị";
   };
 

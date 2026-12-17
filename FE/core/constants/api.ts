@@ -24,6 +24,10 @@ export const API_ENDPOINTS = {
   USERS: {
     BASE: "/api/v1/users",
     BY_ID: (id: number | string) => `/api/v1/users/${id}`,
+    ADMIN: "/api/v1/users/admin",
+    ADMIN_BY_ID: (id: number | string) => `/api/v1/users/admin/${id}`,
+    ADMIN_STATUS: (id: number | string, active: boolean) =>
+      `/api/v1/users/admin/${id}/status?active=${active}`,
     ADDRESS: "/api/v1/users/address",
     ADDRESS_BY_ID: (addressId: number | string) =>
       `/api/v1/users/address/${addressId}`,

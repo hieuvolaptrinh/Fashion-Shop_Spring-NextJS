@@ -1,6 +1,11 @@
 import { http } from "@/core/lib/apiClient";
 import { API_ENDPOINTS } from "@/core/constants";
-import type { UserResponse, AddressRequest, AddressResponse } from "@/core/lib/type";
+import type {
+  UserResponse,
+  AdminUserPayload,
+  AddressRequest,
+  AddressResponse,
+} from "@/core/lib/type";
 import { registerApi, type RegisterPayload } from "@/core/apis/auth";
 
 /**
@@ -54,6 +59,70 @@ export const updateAddressApi = async (
     console.error(`Lỗi khi cập nhật địa chỉ #${addressId}:`, error);
     throw error;
   }
+};
+
+/**
+ * Admin: Lấy danh sách toàn bộ người dùng trong hệ thống
+ */
+export const getAllUsersAdmin = async (): Promise<UserResponse[]> => {
+  try {
+    const res = await http.get<UserResponse[] | { data: UserResponse[] }>(
+      API_ENDPOINTS.USERS.ADMIN
+    );
+    const list = (res as any)?.data ?? res;
+    return Array.isArray(list) ? list : [];
+  } catch (error) {
+    console.error("Lỗi khi tải danh sách người dùng:", error);
+    throw error;
+  }
+};
+
+/**
+ * Admin: Tạo mới tài khoản người dùng
+ */
+export const createUserAdmin = async (
+  payload: AdminUserPayload
+): Promise<UserResponse> => {
+  const res = await http.post<UserResponse | { data: UserResponse }>(
+    API_ENDPOINTS.USERS.ADMIN,
+    payload
+  );
+  return (res as any)?.data ?? res;
+};
+
+/**
+ * Admin: Cập nhật thông tin, vai trò, mật khẩu người dùng
+ */
+export const updateUserAdmin = async (
+  userId: number,
+  payload: AdminUserPayload
+): Promise<UserResponse> => {
+  const res = await http.put<UserResponse | { data: UserResponse }>(
+    API_ENDPOINTS.USERS.ADMIN_BY_ID(userId),
+    payload
+  );
+  return (res as any)?.data ?? res;
+};
+
+/**
+ * Admin: Khóa hoặc mở khóa nhanh tài khoản người dùng
+ */
+export const toggleUserStatusAdmin = async (
+  userId: number,
+  active: boolean
+): Promise<UserResponse> => {
+  const res = await http.put<UserResponse | { data: UserResponse }>(
+    API_ENDPOINTS.USERS.ADMIN_STATUS(userId, active)
+  );
+  return (res as any)?.data ?? res;
+};
+
+/**
+ * Admin: Xóa tài khoản người dùng
+ */
+export const deleteUserAdmin = async (userId: number): Promise<string> => {
+  const res = await http.delete<any>(API_ENDPOINTS.USERS.ADMIN_BY_ID(userId));
+  return (res as any)?.data?.message ?? (res as any)?.message ?? "Xóa người dùng thành công";
 };
 
 /**

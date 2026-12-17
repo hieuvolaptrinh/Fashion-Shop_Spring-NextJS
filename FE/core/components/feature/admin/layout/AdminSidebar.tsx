@@ -8,6 +8,7 @@ import {
   Package,
   FolderTree,
   ShoppingBag,
+  Users,
   Store,
   ChevronRight,
 } from "lucide-react";
@@ -46,6 +47,12 @@ const menuItems = [
     href: ROUTES.ADMIN.ORDERS,
     icon: ShoppingBag,
     description: "Xử lý & giao vận",
+  },
+  {
+    title: "Người dùng",
+    href: ROUTES.ADMIN.USERS,
+    icon: Users,
+    description: "Tài khoản & phân quyền",
   },
 ];
 

@@ -3,6 +3,7 @@ package com.hieuvolaptrinh.Heatly_Store.Controller;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.hieuvolaptrinh.Heatly_Store.Request.AddressRequest;
+import com.hieuvolaptrinh.Heatly_Store.Request.AdminUserRequest;
 import com.hieuvolaptrinh.Heatly_Store.Request.UserRequest;
 import com.hieuvolaptrinh.Heatly_Store.Response.Notification;
 import com.hieuvolaptrinh.Heatly_Store.Response.UserResponse;
@@ -24,6 +25,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 
 @RestController
 @RequestMapping("/api/v1/users")
@@ -52,6 +54,45 @@ public class UserController {
     public ResponseEntity<List<UserResponse>> getAllUser() {
         List<UserResponse> listUser = this.userService.getAllUser();
         return ResponseEntity.ok(listUser);
+    }
+
+    @PostMapping("/admin")
+    @ApiMessage("Tạo người dùng mới thành công")
+    public ResponseEntity<UserResponse> createUserByAdmin(@Valid @RequestBody AdminUserRequest request) {
+        UserResponse created = this.userService.createUserByAdmin(request);
+        return ResponseEntity.ok(created);
+    }
+
+    @PutMapping("/admin/{userId}")
+    @ApiMessage("Cập nhật thông tin người dùng thành công")
+    public ResponseEntity<UserResponse> updateUserByAdmin(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Integer userId,
+            @Valid @RequestBody AdminUserRequest request) {
+        Integer currentAdminId = userDetails != null ? Integer.parseInt(userDetails.getUsername()) : null;
+        UserResponse updated = this.userService.updateUserByAdmin(userId, request, currentAdminId);
+        return ResponseEntity.ok(updated);
+    }
+
+    @PutMapping("/admin/{userId}/status")
+    @ApiMessage("Cập nhật trạng thái tài khoản thành công")
+    public ResponseEntity<UserResponse> toggleUserStatusByAdmin(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Integer userId,
+            @RequestParam boolean active) {
+        Integer currentAdminId = userDetails != null ? Integer.parseInt(userDetails.getUsername()) : null;
+        UserResponse updated = this.userService.toggleUserStatusByAdmin(userId, active, currentAdminId);
+        return ResponseEntity.ok(updated);
+    }
+
+    @DeleteMapping("/admin/{userId}")
+    @ApiMessage("Xóa người dùng thành công")
+    public ResponseEntity<Notification> deleteUserByAdmin(
+            @AuthenticationPrincipal UserDetails userDetails,
+            @PathVariable Integer userId) {
+        Integer currentAdminId = userDetails != null ? Integer.parseInt(userDetails.getUsername()) : null;
+        String result = this.userService.deleteUserByAdmin(userId, currentAdminId);
+        return ResponseEntity.ok(new Notification(result));
     }
 
     // update user

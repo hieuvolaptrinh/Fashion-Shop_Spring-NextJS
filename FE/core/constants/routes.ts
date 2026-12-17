@@ -9,6 +9,7 @@ export const ROUTES = {
     PRODUCTS: "/admin/products",
     CATEGORIES: "/admin/categories",
     ORDERS: "/admin/orders",
+    USERS: "/admin/users",
   },
 
   // Phân hệ Khách hàng (User)
